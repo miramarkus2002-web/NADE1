@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NADÉ Scents</string>
+    <string name="title_activity_main">NADÉ Scents</string>
+    <string name="package_name">com.nadescents.app</string>
+    <string name="custom_url_scheme">com.nadescents.app</string>
+</resources>
