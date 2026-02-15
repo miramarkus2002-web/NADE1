@@ -44,6 +44,22 @@ dependencies {
 
 apply from: 'capacitor.build.gradle'
 
+// Ensure Capacitor uses local bundled assets (no remote server) before every build
+tasks.register('ensureLocalCapacitorConfig') {
+    doLast {
+        def configFile = file("${projectDir}/src/main/assets/capacitor.config.json")
+        configFile.parentFile.mkdirs()
+        configFile.text = '''{
+  "appId": "com.nade.app",
+  "appName": "NADE",
+  "webDir": "public"
+}
+'''.stripIndent()
+        println "Capacitor config set to use local assets (webDir: public)"
+    }
+}
+tasks.named('preBuild').configure { dependsOn 'ensureLocalCapacitorConfig' }
+
 try {
     def servicesJSON = file('google-services.json')
     if (servicesJSON.text) {
